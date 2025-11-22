@@ -272,7 +272,6 @@ function Billing() {
             <Flex
               justify='space-between'
               align='center'
-              mb='1rem'
               w='100%'
               mb='28px'>
               <Text fontSize='lg' color='#fff' fontWeight='bold'>
@@ -292,6 +291,7 @@ function Billing() {
               {invoicesData.map((row) => {
                 return (
                   <InvoicesRow
+                    key={row.code}
                     date={row.date}
                     code={row.code}
                     price={row.price}
@@ -318,6 +318,7 @@ function Billing() {
                 {billingData.map((row) => {
                   return (
                     <BillingRow
+                      key={row.email}
                       name={row.name}
                       company={row.company}
                       email={row.email}
@@ -369,6 +370,7 @@ function Billing() {
               {newestTransactions.map((row) => {
                 return (
                   <TransactionRow
+                    key={`${row.name}-${row.date}`}
                     name={row.name}
                     logo={row.logo}
                     date={row.date}
@@ -382,6 +384,7 @@ function Billing() {
               {olderTransactions.map((row) => {
                 return (
                   <TransactionRow
+                    key={`${row.name}-${row.date}`}
                     name={row.name}
                     logo={row.logo}
                     date={row.date}
